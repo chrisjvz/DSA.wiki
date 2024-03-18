@@ -29,3 +29,40 @@ Created by subclassing `::testing::Test` and using `Test_F()` macro instead of `
 Runs before each test method in the class. It's used to prepare the environment for the test, such as initializing objects and setting up necessary conditions.
 ### TearDown() 
 Runs after each test method in the class completes, regardless of the test's outcome. It's used for cleanup activities, like deallocating resources and resetting external systems.
+
+
+# Assertions
+Note: 
+* EXPECT_ macros generate nonfatal failures and ALLOW the current function to continue running
+* ASSERT_ macros generate fatal failures and ABORT current function
+* *All functions come with a EXPECT_ AND ASSERT_ *
+## Explicit Success / Failure
+### SUCCEED()
+Explicitly generates a success. DOES NOT ensure the overall test will succeed, since success only occurs if NO assertions fail during a functions execution. Useful for testing control flow as opposed to testing an output.
+### FAIL()
+Generates fatal failure, returns from current function. Can only use in functions that return void
+### ADD_FAILURE()
+Generates non-fatal failure, allows current function to continue
+### ADD_FAILURE_AT( _file_path_ , _line_number_ )
+Generates nonfatal failure at file and line number specified (??)
+## Boolean Conditions
+### EXPECT_TRUE( _condition_ ) || ASSERT_TRUE( _condition_ )
+**Recall: expect == generates nonfatal fail, assert == fatal fail**
+Verifies that condition is true
+### EXPECT_FALSE( _condition_ ) || ASSERT_FALSE( _condition_ )
+Verifies that condition is false 
+
+## Binary Comparison
+### EXPECT_EQ( _var1_ , _val2_ )
+Verifies that val1 == val2 
+
+Performs pointer equality on pointers. Therefore it tests memory location and whether or not they are in the same place rather than whether or not they have the same value
+### EXPECT_NE( _val1_ , _val2_)
+Verifies that val1 != val2
+### EXPECT_LT( _val1_ , _val2_ )
+Verifies that val1<val2
+### EXPECT_LE( _val1_ , _val2_ )
+Verifies that val1<=val2
+### EXPECT_GT( _val1_ , _val2_ )
+Verifies that val1>val2
+### EXPECT_GE( _val1_ , _val2_ )
