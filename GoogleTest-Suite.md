@@ -37,32 +37,52 @@ Note:
 * ASSERT_ macros generate fatal failures and ABORT current function
 * *All functions come with a EXPECT_ AND ASSERT_ *
 ## Explicit Success / Failure
-### SUCCEED()
+### `SUCCEED()`
 Explicitly generates a success. DOES NOT ensure the overall test will succeed, since success only occurs if NO assertions fail during a functions execution. Useful for testing control flow as opposed to testing an output.
-### FAIL()
+### `FAIL()`
 Generates fatal failure, returns from current function. Can only use in functions that return void
-### ADD_FAILURE()
+### `ADD_FAILURE()`
 Generates non-fatal failure, allows current function to continue
-### ADD_FAILURE_AT( _file_path_ , _line_number_ )
+### `ADD_FAILURE_AT( _file_path_ , _line_number_ )`
 Generates nonfatal failure at file and line number specified (??)
 ## Boolean Conditions
-### EXPECT_TRUE( _condition_ ) || ASSERT_TRUE( _condition_ )
+### `EXPECT_TRUE( _condition_ )` || `ASSERT_TRUE( _condition_ )`
 **Recall: expect == generates nonfatal fail, assert == fatal fail**
 Verifies that condition is true
-### EXPECT_FALSE( _condition_ ) || ASSERT_FALSE( _condition_ )
+### `EXPECT_FALSE( _condition_ )` || `ASSERT_FALSE( _condition_ )`
 Verifies that condition is false 
 
 ## Binary Comparison
-### EXPECT_EQ( _var1_ , _val2_ )
+### `EXPECT_EQ( _var1_ , _val2_ )`
 Verifies that val1 == val2 
 
 Performs pointer equality on pointers. Therefore it tests memory location and whether or not they are in the same place rather than whether or not they have the same value
-### EXPECT_NE( _val1_ , _val2_)
+### `EXPECT_NE( _val1_ , _val2_)`
 Verifies that val1 != val2
-### EXPECT_LT( _val1_ , _val2_ )
+### `EXPECT_LT( _val1_ , _val2_ )`
 Verifies that val1<val2
-### EXPECT_LE( _val1_ , _val2_ )
+### `EXPECT_LE( _val1_ , _val2_ )`
 Verifies that val1<=val2
-### EXPECT_GT( _val1_ , _val2_ )
+### `EXPECT_GT( _val1_ , _val2_ )`
 Verifies that val1>val2
-### EXPECT_GE( _val1_ , _val2_ )
+### `EXPECT_GE( _val1_ , _val2_ )`
+Verifies that val1>=val2
+
+## String Comparison
+Used to compare C strings. If you want to compare two string objects, use EXPECT_EQ or EXPECT_NE instead
+
+### `EXPECT_STREQ( _str1_ , _str2_ )`
+Verifies that two C strings str1 and str2 have the *same contents*
+### `EXPECT_STRNE( _str1_ , _str2_ )`
+Verifies that the two C strings str1 and str2 have *different contents*
+### `EXPECT_STRCASEEQ( _str1_ , _str2_ )`
+Verifies that the two C strings str1 and str2 have the *same contents, ignoring case*
+### `EXPECT_STRCASENE( _str1_ , _str2_ )`
+Verifies that the two C strings str1 and str2 have *different contents, ignoring case*
+
+## Floating-Point Comparison
+Used to compare float values
+** Due to rounding errors, user needs to carefully choose error bound. GTest provides assertions that use a default error bound based on Units in Last Place (ULPs)
+#### Units in Last Place (ULPs)
+> If the integer representations of two same-sign floats are subtracted then the absolute value of the result is equal to one plus the number of representable floats between them.
+Basically if you subtract the integer representations and get one, then the two floats are as close as they can be without actually being equal. If you get two then they are still really close, with just one float between them
