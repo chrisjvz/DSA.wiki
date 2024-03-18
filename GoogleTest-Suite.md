@@ -86,3 +86,21 @@ Used to compare float values
 #### Units in Last Place (ULPs)
 > If the integer representations of two same-sign floats are subtracted then the absolute value of the result is equal to one plus the number of representable floats between them.
 Basically if you subtract the integer representations and get one, then the two floats are as close as they can be without actually being equal. If you get two then they are still really close, with just one float between them
+
+### `EXPECT_FLOAT_EQ( _val1_ , _val2_ )`
+Verifies that the two **float** values val1 and val2 are approximately equal, to within **4** ULPs from each other
+### `EXPECT_DOUBLE_EQ( _val1_ , _val2_ )`
+Verifies that the two **double** values val1 and val2 are approximately equal, to within **4** ULPs from each other.
+### `EXPECT_NEAR( _val1_ , _val2_ , _abs_error_ )`
+Verifies that the difference between val1 and val2 **does not** exceed the absolute error bound abs_error
+* Revisit, dont rly understand this
+
+## Exception Assertions 
+These assertions verify that a piece of code throws/doesn't throw an exception. 
+- Using these requires that exceptions be enabled in build environment
+### `EXPECT_THROW( _statement)_ , _exception_type_ )` 
+Verifies that statement throws an exception of type _exception_type_
+### `EXPECT_ANY_THROW( _statement_ )`
+Verifies that statement throws an exception of _any_ type
+### `EXPECT_NO_THROW( _statement_ )`
+Verifies that statement does not throw any exception
