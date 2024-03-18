@@ -85,6 +85,7 @@ Used to compare float values
 ** Due to rounding errors, user needs to carefully choose error bound. GTest provides assertions that use a default error bound based on Units in Last Place (ULPs)
 #### Units in Last Place (ULPs)
 > If the integer representations of two same-sign floats are subtracted then the absolute value of the result is equal to one plus the number of representable floats between them.
+
 Basically if you subtract the integer representations and get one, then the two floats are as close as they can be without actually being equal. If you get two then they are still really close, with just one float between them
 
 ### `EXPECT_FLOAT_EQ( _val1_ , _val2_ )`
